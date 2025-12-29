@@ -1,26 +1,26 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { Expense } from '@/types/expense';
-import ExpenseForm from '@/components/ExpenseForm';
-import ExpenseList from '@/components/ExpenseList';
-import ExpenseFilter from '@/components/ExpenseFilter';
-import SummaryTab from '@/components/SummaryTab';
-import { exportToExcel } from '@/utils/expenseUtils';
-import { Plus, Download } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { Expense } from "@/types/expense";
+import ExpenseForm from "@/components/ExpenseForm";
+import ExpenseList from "@/components/ExpenseList";
+import ExpenseFilter from "@/components/ExpenseFilter";
+import SummaryTab from "@/components/SummaryTab";
+import { exportToExcel } from "@/utils/expenseUtils";
+import { Plus, Download } from "lucide-react";
 
 export default function ExpenseManager() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [filteredExpenses, setFilteredExpenses] = useState<Expense[]>([]);
   const [showForm, setShowForm] = useState(false);
-  const [activeTab, setActiveTab] = useState<'gastos' | 'resumen'>('gastos');
-  const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
-  const [startDate, setStartDate] = useState<string>('');
-  const [endDate, setEndDate] = useState<string>('');
+  const [activeTab, setActiveTab] = useState<"gastos" | "resumen">("gastos");
+  const [selectedCategory, setSelectedCategory] = useState<string>("Todos");
+  const [startDate, setStartDate] = useState<string>("");
+  const [endDate, setEndDate] = useState<string>("");
 
   // Cargar gastos del localStorage
   useEffect(() => {
-    const saved = localStorage.getItem('expenses');
+    const saved = localStorage.getItem("expenses");
     if (saved) {
       const parsed = JSON.parse(saved);
       setExpenses(parsed);
@@ -30,7 +30,7 @@ export default function ExpenseManager() {
 
   // Guardar gastos en localStorage
   useEffect(() => {
-    localStorage.setItem('expenses', JSON.stringify(expenses));
+    localStorage.setItem("expenses", JSON.stringify(expenses));
   }, [expenses]);
 
   const handleAddExpense = (expense: Expense) => {
@@ -39,7 +39,7 @@ export default function ExpenseManager() {
   };
 
   const handleDeleteExpense = (id: string) => {
-    setExpenses(expenses.filter(e => e.id !== id));
+    setExpenses(expenses.filter((e) => e.id !== id));
   };
 
   const handleFilter = (filtered: Expense[]) => {
@@ -50,7 +50,7 @@ export default function ExpenseManager() {
     exportToExcel(filteredExpenses, {
       category: selectedCategory,
       startDate,
-      endDate
+      endDate,
     });
   };
 
@@ -59,8 +59,12 @@ export default function ExpenseManager() {
       {/* Header */}
       <header className="bg-white shadow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <h1 className="text-3xl font-bold text-gray-900">💰 Gestor de Gastos</h1>
-          <p className="text-gray-600 mt-1">Administra y controla tus gastos fácilmente</p>
+          <h1 className="text-3xl font-bold text-gray-900">
+            💰 Gestor de Gastos
+          </h1>
+          <p className="text-gray-600 mt-1">
+            Administra y controla tus gastos fácilmente
+          </p>
         </div>
       </header>
 
@@ -69,28 +73,28 @@ export default function ExpenseManager() {
         {/* Tabs */}
         <div className="flex gap-4 mb-6 border-b">
           <button
-            onClick={() => setActiveTab('gastos')}
+            onClick={() => setActiveTab("gastos")}
             className={`px-4 py-3 font-medium border-b-2 transition-colors ${
-              activeTab === 'gastos'
-                ? 'border-blue-600 text-blue-600'
-                : 'border-transparent text-gray-600 hover:text-gray-800'
+              activeTab === "gastos"
+                ? "border-blue-600 text-blue-600"
+                : "border-transparent text-gray-600 hover:text-gray-800"
             }`}
           >
             Mis Gastos
           </button>
           <button
-            onClick={() => setActiveTab('resumen')}
+            onClick={() => setActiveTab("resumen")}
             className={`px-4 py-3 font-medium border-b-2 transition-colors ${
-              activeTab === 'resumen'
-                ? 'border-blue-600 text-blue-600'
-                : 'border-transparent text-gray-600 hover:text-gray-800'
+              activeTab === "resumen"
+                ? "border-blue-600 text-blue-600"
+                : "border-transparent text-gray-600 hover:text-gray-800"
             }`}
           >
             Resumen
           </button>
         </div>
 
-        {activeTab === 'gastos' ? (
+        {activeTab === "gastos" ? (
           <>
             {/* Botones de Acción */}
             <div className="flex gap-3 mb-6 flex-wrap">
@@ -117,7 +121,8 @@ export default function ExpenseManager() {
               onFilter={(filtered) => {
                 setFilteredExpenses(filtered);
                 // Actualizar el estado de filtros
-                const category = filtered.length > 0 ? filtered[0].category : 'Todos';
+                const category =
+                  filtered.length > 0 ? filtered[0].category : "Todos";
                 setSelectedCategory(category);
               }}
             />
@@ -131,7 +136,9 @@ export default function ExpenseManager() {
             </div>
           </>
         ) : (
-          <SummaryTab expenses={filteredExpenses.length > 0 ? filteredExpenses : expenses} />
+          <SummaryTab
+            expenses={filteredExpenses.length > 0 ? filteredExpenses : expenses}
+          />
         )}
       </main>
 

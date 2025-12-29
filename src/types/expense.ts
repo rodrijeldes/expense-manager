@@ -7,14 +7,21 @@ export interface Expense {
   notes?: string;
 }
 
-export type Category = 'Alimentación' | 'Transporte' | 'Salud' | 'Entretenimiento' | 'Utilidades' | 'Educación' | 'Otro';
+export type Category =
+  | "Alimentación"
+  | "Transporte"
+  | "Salud"
+  | "Entretenimiento"
+  | "Utilidades"
+  | "Educación"
+  | "Otro";
 
 export const CATEGORIES: Category[] = [
-  'Alimentación',
-  'Transporte',
-  'Salud',
-  'Entretenimiento',
-  'Utilidades',
-  'Educación',
-  'Otro'
+  "Alimentación",
+  "Transporte",
+  "Salud",
+  "Entretenimiento",
+  "Utilidades",
+  "Educación",
+  "Otro",
 ];

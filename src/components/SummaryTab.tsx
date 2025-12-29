@@ -1,8 +1,23 @@
-'use client';
+"use client";
 
-import { Expense } from '@/types/expense';
-import { calculateTotalByCategory, calculateTotalExpenses } from '@/utils/expenseUtils';
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
+import { Expense } from "@/types/expense";
+import {
+  calculateTotalByCategory,
+  calculateTotalExpenses,
+} from "@/utils/expenseUtils";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  Legend,
+  Tooltip,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+} from "recharts";
 
 interface SummaryProps {
   expenses: Expense[];
@@ -14,10 +29,18 @@ export default function SummaryTab({ expenses }: SummaryProps) {
 
   const categoryData = Object.entries(byCategory).map(([name, value]) => ({
     name,
-    value: Number(value.toFixed(2))
+    value: Number(value.toFixed(2)),
   }));
 
-  const COLORS = ['#10b981', '#3b82f6', '#ef4444', '#a855f7', '#f97316', '#eab308', '#6b7280'];
+  const COLORS = [
+    "#10b981",
+    "#3b82f6",
+    "#ef4444",
+    "#a855f7",
+    "#f97316",
+    "#eab308",
+    "#6b7280",
+  ];
 
   const getCategoryColor = (index: number): string => {
     return COLORS[index % COLORS.length];
@@ -33,17 +56,27 @@ export default function SummaryTab({ expenses }: SummaryProps) {
 
       {/* Tabla de Totales por Categoría */}
       <div className="bg-white rounded-lg shadow p-6">
-        <h3 className="text-lg font-semibold text-gray-800 mb-4">Gasto por Categoría</h3>
+        <h3 className="text-lg font-semibold text-gray-800 mb-4">
+          Gasto por Categoría
+        </h3>
         {categoryData.length === 0 ? (
-          <p className="text-gray-500 text-center py-8">No hay datos disponibles</p>
+          <p className="text-gray-500 text-center py-8">
+            No hay datos disponibles
+          </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead className="bg-gray-100 border-b">
                 <tr>
-                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">Categoría</th>
-                  <th className="px-4 py-3 text-right text-sm font-semibold text-gray-700">Monto</th>
-                  <th className="px-4 py-3 text-right text-sm font-semibold text-gray-700">Porcentaje</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">
+                    Categoría
+                  </th>
+                  <th className="px-4 py-3 text-right text-sm font-semibold text-gray-700">
+                    Monto
+                  </th>
+                  <th className="px-4 py-3 text-right text-sm font-semibold text-gray-700">
+                    Porcentaje
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -68,8 +101,12 @@ export default function SummaryTab({ expenses }: SummaryProps) {
                 ))}
                 <tr className="bg-gray-100 font-semibold">
                   <td className="px-4 py-3 text-sm text-gray-800">TOTAL</td>
-                  <td className="px-4 py-3 text-sm text-right text-gray-900">${total.toFixed(2)}</td>
-                  <td className="px-4 py-3 text-sm text-right text-gray-600">100%</td>
+                  <td className="px-4 py-3 text-sm text-right text-gray-900">
+                    ${total.toFixed(2)}
+                  </td>
+                  <td className="px-4 py-3 text-sm text-right text-gray-600">
+                    100%
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -82,7 +119,9 @@ export default function SummaryTab({ expenses }: SummaryProps) {
         <>
           {/* Gráfico de Pastel */}
           <div className="bg-white rounded-lg shadow p-6">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Distribución de Gastos</h3>
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">
+              Distribución de Gastos
+            </h3>
             <ResponsiveContainer width="100%" height={300}>
               <PieChart>
                 <Pie
@@ -90,13 +129,18 @@ export default function SummaryTab({ expenses }: SummaryProps) {
                   cx="50%"
                   cy="50%"
                   labelLine={false}
-                  label={({ name, percent }: any) => `${name} ${(percent * 100).toFixed(0)}%`}
+                  label={({ name, percent }: any) =>
+                    `${name} ${(percent * 100).toFixed(0)}%`
+                  }
                   outerRadius={80}
                   fill="#8884d8"
                   dataKey="value"
                 >
                   {categoryData.map((_, index) => (
-                    <Cell key={`cell-${index}`} fill={getCategoryColor(index)} />
+                    <Cell
+                      key={`cell-${index}`}
+                      fill={getCategoryColor(index)}
+                    />
                   ))}
                 </Pie>
                 <Tooltip formatter={(value: any) => `$${value.toFixed(2)}`} />
@@ -106,19 +150,29 @@ export default function SummaryTab({ expenses }: SummaryProps) {
 
           {/* Gráfico de Barras */}
           <div className="bg-white rounded-lg shadow p-6">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Comparación por Categoría</h3>
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">
+              Comparación por Categoría
+            </h3>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart
                 data={categoryData}
                 margin={{ top: 20, right: 30, left: 0, bottom: 5 }}
               >
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" angle={-45} textAnchor="end" height={80} />
+                <XAxis
+                  dataKey="name"
+                  angle={-45}
+                  textAnchor="end"
+                  height={80}
+                />
                 <YAxis />
                 <Tooltip formatter={(value: any) => `$${value.toFixed(2)}`} />
                 <Bar dataKey="value" fill="#3b82f6" radius={[8, 8, 0, 0]}>
                   {categoryData.map((_, index) => (
-                    <Cell key={`cell-${index}`} fill={getCategoryColor(index)} />
+                    <Cell
+                      key={`cell-${index}`}
+                      fill={getCategoryColor(index)}
+                    />
                   ))}
                 </Bar>
               </BarChart>
